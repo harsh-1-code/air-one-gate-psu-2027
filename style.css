@@ -5,3 +5,26 @@
 .side-group>summary,.theory-group>summary,.theory-item>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.side-group>summary::-webkit-details-marker,.theory-group>summary::-webkit-details-marker,.theory-item>summary::-webkit-details-marker{display:none}.side-group>summary:after,.theory-group>summary:after,.theory-item>summary:after{content:"";width:7px;height:7px;flex:none;border-right:1.8px solid;border-bottom:1.8px solid;transform:rotate(-45deg);margin-left:auto;margin-right:4px}.side-group[open]>summary:after,.theory-group[open]>summary:after,.theory-item[open]>summary:after{transform:rotate(45deg)}.side-group>summary{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:750;color:#a1afca;padding:8px 12px;margin-bottom:5px}.side-group>summary:hover{color:white}.theory-info p{margin:10px 0;font-size:14px}.theory-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;font-size:14px}.theory-tools input[type=search]{min-width:180px;flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px}.theory-group{background:white;border-radius:12px;border:1px solid var(--line);margin-bottom:12px;overflow:hidden}.theory-group>summary{font-weight:700;padding:18px 21px}.theory-group>summary small{font-weight:500;margin-left:auto;white-space:nowrap}.theory-group>summary:after{margin-left:8px}.theory-group[open]>summary{background:#eeecff;color:#4438ad}.theory-item{border-top:1px solid var(--line);scroll-margin-top:95px}.theory-item>summary{padding:15px 22px;font-size:15px;font-weight:600}.theory-item>summary:hover{background:#f7f8fc}.theory-note{padding:2px 24px 24px 46px;line-height:1.8;max-width:940px;overflow-wrap:anywhere}.theory-note .formula{white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}.theory-note h4{color:#167861;margin:10px 0 4px}.theory-note .actions{margin-top:18px}.readmark{color:#128466}.savedmark{color:#b06c0b}.theory-tools input{accent-color:#6355d9}.sidebar{gap:13px}.sidebar details{flex-shrink:0}@media(max-width:650px){.theory-note{padding:4px 16px 19px}.theory-tools input[type=search]{flex-basis:100%}.theory-group>summary{padding:14px;font-size:15px}.theory-item>summary{padding:13px}.theory-tools{gap:7px}.theory-tools .btn{padding:8px;font-size:12px}.tabs{flex-wrap:wrap}}
 .nav[hidden],.theory-item[hidden],.theory-group[hidden]{display:none!important}.optionsNav label{display:flex;align-items:center;gap:8px;padding:6px 9px;font-size:13px;cursor:pointer}.optionsNav input{accent-color:#8372ff}.sideSwitch{padding:7px 11px;min-height:35px}.closeSide{margin-left:auto;color:white;font-size:24px}.crumb{margin-right:auto}@media(min-width:851px){.shell.hideSide{grid-template-columns:1fr}.shell.hideSide .sidebar{display:none}}@media(max-width:850px){.sideSwitch{display:none}}
 .recap{margin:14px 20px;border:1px solid var(--line);border-radius:10px;padding:12px 15px;line-height:1.8}.recap summary{font-weight:650;color:#5746bf;cursor:pointer}.recap h4{margin:15px 0 6px}.recap li{margin:8px 0}
+
+/* Expanded theory reading experience */
+.deep-lesson{max-width:940px;line-height:1.75}
+.deep-lesson h4{font-size:1.04rem;margin:1.35rem 0 .5rem;color:var(--ink,#17223b)}
+.deep-lesson h4:first-child{margin-top:0}
+.deep-lesson h4 small{display:inline-block;font-weight:500;font-size:.72rem;color:#65738e;margin-left:.35rem}
+.deep-lesson h5{font-size:.92rem;margin:.9rem 0 .35rem}
+.deep-lesson p{white-space:pre-wrap;margin:.35rem 0 .85rem}
+.deep-lesson pre{padding:1rem;border-radius:10px;background:#111b31;color:#e8edf9;overflow:auto;line-height:1.55;font-size:clamp(.76rem,1.5vw,.9rem);margin:.45rem 0 1rem;tab-size:4}
+.deep-lesson .tablewrap{margin:.7rem 0 1rem}
+.deep-lesson .exam-trap{margin:1.2rem 0;background:#fff8e7;border:1px solid #f3d69a;color:#604215;border-left:4px solid #d79b2d;border-radius:8px;padding:.75rem 1rem}
+.exam-trap p{margin:.25rem 0 0}
+.deep-lesson .solution-box{border:1px solid #dce2ef;border-radius:9px;margin:.6rem 0 1rem;padding:.4rem .75rem;background:#f6f8ff}
+.deep-lesson .solution-box>summary{cursor:pointer;display:list-item;padding:.45rem .2rem;font-weight:650;color:#4d49a6}
+.deep-lesson .solution-box p{padding:.15rem .2rem .4rem;margin:0}
+.deep-lesson .pyq-worked{border:1px solid #dbe3ee;border-left:3px solid #635bd4;border-radius:9px;padding:.8rem 1rem;margin:.65rem 0 1rem}
+.deep-lesson .pyq-worked>a{font-weight:700}
+.deep-lesson .pdf-link{margin-left:.6rem;font-weight:500!important;font-size:.82rem}
+.deep-pyqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem;margin:.55rem 0}
+.deep-pyqs>a{border:1px solid #dce2ef;border-radius:8px;padding:.65rem .8rem;text-decoration:none;display:block}
+.deep-pyqs>a:hover{border-color:#7970db;background:#f4f3ff}
+.deep-pyqs small{display:block;line-height:1.35;font-size:.75rem;color:#65738e;margin-top:.25rem}
+.directory-link{font-size:.85rem;margin:.7rem 0;display:inline-block}
