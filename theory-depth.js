@@ -304,3 +304,49 @@ function renderDeep(k,r,track){
  worked.map(([label,url,pdf,q,s])=>'<div class="pyq-worked"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a>'+(pdf?' <a class="pdf-link" href="'+esc(pdf)+'" target="_blank" rel="noopener">Original paper ↗</a>':'')+'<p>'+esc(q)+'</p><details class="solution-box"><summary>Step-by-step PYQ solution</summary><p>'+esc(s)+'</p></details></div>').join('')+
  (refs.length?'<p class="muted">Related questions, matched using GATE Overflow topic tags.</p><div class="deep-pyqs">'+refs.filter(a=>!worked.some(w=>w[1]===a[0])).map(a=>'<a href="'+esc(a[0])+'" target="_blank" rel="noopener"><strong>'+esc(a[1])+' ↗</strong><small>'+esc(a[2])+'</small></a>').join('')+'</div>':!worked.length?'<p class="muted">Is specific topic ka verified tag match archive mein nahi mila.</p>':'')+'<a class="directory-link" href="questions.html" target="_blank" rel="noopener">Search full PYQ directory ↗</a></div>';
 }
+
+// Additional mathematics and aptitude concepts required for the IIIT Hyderabad PGEE syllabus.
+unit('series',`
+Sequences, partial sums and geometric series|Sequence a_n terms ki list hai. Infinite series ka meaning partial sums ke limit se aata hai. Geometric series ratio constant hota hai.|S_n=a(1−r^n)/(1−r); S∞=a/(1−r), abs(r)<1|1+1/3+1/9+… =1/(1−1/3)=3/2.
+Comparison, p-series and ratio/root test|Positive terms ko known convergent/divergent series se compare karo. Ratio/root tests exponential decay identify karte hain.|Σ1/n^p converges ⇔ p>1; L<1 convergence, L>1 divergence|Σ n²/3^n: ratio →1/3, convergent.
+Alternating series and absolute convergence|Absolute convergence mein magnitudes ka sum finite hota hai. Alternation convergence de sakti hai even if absolute sum diverges.|For decreasing a_n→0, alternating remainder abs(R_n)≤a_(n+1)|Σ(−1)^(n+1)/n converges conditionally.
+`)
+deep('series',`
+First check lim a_n; if nonzero series diverges. If zero, continue with appropriate test. For geometric series partial sums derive by multiplying by ratio and subtracting. A convergent series has Cauchy partial sums. Arithmetic finite sums distinct from infinite sums.|a_n→0 necessary, not sufficient: harmonic series diverges.|Σ from n=1 to ∞ of (2/5)^n. Sum?|First term 2/5, ratio 2/5; (2/5)/(1−2/5)=2/3.
+For nonnegative a_n≤b_n, convergence of Σb implies convergence of Σa. Limit comparison positive finite ratio gives same behavior. Ratio lim abs(a_(n+1)/a_n), root limsup nth root. If limit 1, test inconclusive. For p-series compare integral ∫x^(−p) dx.|Do not infer convergence at ratio exactly 1. Terms must satisfy comparison direction.|Determine convergence of Σ (3n+1)/(n³+2).|Compare to 1/n²; limit ratio 3, so both converge.
+Leibniz test: absolute terms eventually decrease to zero. Absolute convergence implies ordinary convergence. Conditional series may change sum under rearrangement. Alternating remainder bound next term under conditions.|Alternating signs alone not enough; magnitude must approach zero. Check absolute sum separately.|How many first terms of alternating harmonic series ensure error ≤0.01 via bound?|1/(n+1)≤.01 ⇒ n≥99. This is a sufficient bound.
+`)
+unit('partial',`
+Partial derivatives and chain rule|f(x,y) mein ∂/∂x while y constant. Total derivative along path accounts for all dependencies.|df/dt=f_x dx/dt+f_y dy/dt|f=x²y; f_x=2xy, f_y=x².
+Gradient, stationary points and Hessian|Gradient vector partial derivatives ka combination hai. Hessian curvature matrix, gradient zero par stationary point classify karo.|D=f_xx f_yy−f_xy²; D<0 ⇒ saddle|f=x²+y²−2x; gradient zero (1,0), Hessian 2I hence minimum.
+`)
+deep('partial',`
+First partials can exist without differentiability; continuous first partials near point sufficient for differentiability. Directional derivative for differentiable f is ∇f·u for unit u. Equal mixed partials under continuous second partials. Chain rule handles nested dependence.|Normalize direction vector; holding all other variables fixed differs from changing path.|f=x²y+xy², at (1,2), find gradient and derivative along (3,4)/5.|f_x=2xy+y²=8; f_y=x²+2xy=5; dot with (3/5,4/5)=(24+20)/5=8.8.
+At interior extrema of differentiable f, gradient zero. Hessian positive definite strict local minimum, negative definite max, indefinite saddle; semidefinite inconclusive. In 2D use determinant D and f_xx. Boundary constraints need separate candidates.|Stationary point not automatically min; D=0 cannot classify generally.|f=x²+2xy+3y²−4x−8y. Stationary point and classification?|2x+2y=4,2x+6y=8 ⇒ y=1,x=1. Hessian [[2,2],[2,6]], D=8>0 and f_xx positive, strict minimum.
+`)
+unit('ode',`
+Separable first-order equations|dy/dx=g(x)h(y). Variables separate karke integrate karo. h(y)=0 equilibrium solutions division se miss ho sakti hain.|∫dy/h(y)=∫g(x)dx+C|dy/dx=xy ⇒ ln abs(y)=x²/2+C.
+First-order linear equation and integrating factor|Standard form y'+P(x)y=Q(x). Integrating factor equation ko product derivative banata hai.|IF=e^(∫Pdx); (IF·y)'=IF·Q|y'+y=2: y=2+Ce^(−x).
+Second-order linear ODE and applications|Constant coefficient homogeneous equation characteristic polynomial se solve hoti hai. Real distinct, repeated, complex roots ke forms alag hain.|r²+ar+b=0; complex r=α±iβ ⇒ e^(αx)(C1 cosβx+C2 sinβx)|y''−3y'+2y=0 ⇒ y=C1eˣ+C2e²ˣ.
+`)
+deep('ode',`
+Separate only where h(y) nonzero, integrate both sides and use initial condition. Exponential growth/decay model y'=ky, half life ln2/abs(k) for k<0. Logistic model y'=ry(1−y/K) has equilibria 0,K.|Check lost equilibrium when dividing by y. Domain and integration constants matter.|y'=2xy, y(0)=3. y(2)?|ln abs(y)=x²+C, y=3e^(x²), so y(2)=3e⁴.
+Normalize leading derivative coefficient to 1. Multiplying by IF makes IF y'+IF P y=(IF y)'. Integrate and divide. Nonhomogeneous solution particular plus homogeneous.|IF sign follows P as written, not −P. Verify by substitution.|x y'+2y=x², x>0. General solution?|y'+(2/x)y=x; IF=x²; (x²y)'=x³ ⇒ x²y=x⁴/4+C; y=x²/4+C/x².
+For y''+ay'+by=0 characteristic roots: distinct real gives linear combination exponentials; repeated root r gives (A+Bx)e^(rx); complex gives oscillation times envelope. For nonhomogeneous, trial particular plus general homogeneous, adjust repeated resonance.|Degree of ODE defined only polynomial in derivatives after suitable form. Order highest derivative, independent of exponent.|y''+4y=0, y(0)=1 and y'(0)=0. Find y(π/4).|Roots ±2i; y=Acos2x+Bsin2x; A=1,B=0; y(π/4)=cos(π/2)=0.
+`)
+unit('ivpbvp',`
+Initial value and boundary value problems|IVP same initial point par constraints, BVP different endpoints par. Solve function family then independent equations for constants.|Second order general solution often two integration constants|y''=0, y(0)=1, y(2)=5 ⇒ y=1+2x.
+Existence, uniqueness and incompatible conditions|Local IVP existence and uniqueness depend on regularity. Linear boundary equations may underdetermine or conflict.|Continuity of f and local Lipschitz in y ensure local unique y'=f(x,y)|y''+y=0, y(0)=0, y(π)=1 impossible, since y=Bsin x.
+`)
+deep('ivpbvp',`
+IVP fixes state at one point and evolves solution. BVP fixes behavior at multiple points. Write general solution and form linear/nonlinear system for constants. Verify original differential equation and every condition.|Number of conditions alone not sufficient; they must be independent and compatible.|y''=6x, y(0)=2, y(1)=5. Find y(x).|Integrate y'=3x²+C; y=x³+Cx+D. D=2,1+C+2=5 ⇒ C=2. y=x³+2x+2.
+For first-order local IVP, continuity of f yields existence under standard hypotheses, local Lipschitz in y supplies uniqueness. BVP may have none or many even on smooth ODE. For linear homogeneous system with zero boundary values, nontrivial solutions may occur at special parameters.|Smooth differential equation does not ensure unique arbitrary boundary problem.|y''+y=0, y(0)=0, y(π)=0. Unique?|General y=Acos x+Bsin x; A=0, second condition satisfied for any B. Infinitely many.
+`)
+unit('pgeefund',`
+Number systems and computer representation|Binary weighted powers, hexadecimal four-bit groups. KiB binary capacity unit, KB may mean decimal 1000; exam assumption check karo.|(1011)₂=11₁₀; 1 KiB=1024 bytes|110101₂=32+16+4+1=53.
+Computer fundamentals and algorithmic reasoning|CPU instructions execute karta hai, RAM working memory aur storage persistent data ke liye use hoti hai. Basic algorithm trace variables and conditions.|Sequential scan Θ(n); index array access Θ(1)|For 8 entries linear search worst-case 8 comparisons.
+`)
+deep('pgeefund',`
+Convert decimal via repeated division or weighted powers. Binary addition carry to next bit; hexadecimal shortcut groups 4 bits. Fixed width representations constrain range. Address count 2^address bits before multiplying unit size.|Byte vs bit and decimal KB vs KiB are different. Leading zeros don't change unsigned value.|Convert hexadecimal B7 to decimal and 8-bit binary.|11×16+7=183; binary 1011 0111.
+CPU arithmetic/control; registers very fast small storage, cache exploits locality, RAM working memory, SSD persistent. OS manages resources; compiler translates source, interpreter executes through runtime. Pseudocode trace state step by step.|CPU clock speed alone does not determine performance. RAM size not secondary storage.|Algorithm visits every array element twice in separate sequential loops. Complexity?|2n operations plus constant overhead, Θ(n), not Θ(n²).
+`)
